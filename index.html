@@ -1,0 +1,4171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBIQO — High-End Web Development & Creative Marketing Agency</title>
+  <meta name="description" content="We are CUBIQO. A premium web development and creative marketing agency. We build ultra-premium digital products, high-conversion web engineering, and performance-led scale systems.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='80' height='80' x='10' y='10' rx='10' fill='%23FF3EFF' stroke='%233EFFCF' stroke-width='4'/></svg>">
+  <style>
+    /* -------------------------------------------------------------
+       1. GOOGLE FONTS IMPORT
+    ------------------------------------------------------------- */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@400..800&display=swap');
+
+    /* -------------------------------------------------------------
+       2. COLOR SYSTEM & CSS TOKENS
+    ------------------------------------------------------------- */
+    :root {
+      /* Neo-Brutalism & Web3 Tech Doodle Palette */
+      --bg: #FAFAF9; /* Pristine off-white designer background (warm paper feel) */
+      --text: #080E26; /* Deep midnight navy blue for razor sharp text and outlines */
+      
+      --cobalt: #0D35FF; /* Vibrant cobalt blue */
+      --cobalt-glow: rgba(13, 53, 255, 0.15);
+      
+      --primary: #FF007A; /* Hyper hot pink */
+      --primary-glow: rgba(255, 0, 122, 0.2);
+      --primary-shade-5: #e6006e;
+      --primary-shade-4: #cc0062;
+      --primary-shade-3: #990049;
+      --primary-shade-2: #660031;
+      --primary-shade-1: #330018;
+      --primary-tint-1: #ff3395;
+      --primary-tint-2: #ff50a4;
+      --primary-tint-3: #ff80be;
+      --primary-tint-4: #ffb3d7;
+      --primary-tint-5: #ffe6f2;
+      --primary-10: rgba(255, 0, 122, 0.05);
+      --primary-20: rgba(255, 0, 122, 0.1);
+
+      --secondary: #FFEC3E; /* Acid Yellow */
+      --secondary-glow: rgba(255, 236, 62, 0.2);
+      --secondary-shade-5: #e6d438;
+      --secondary-shade-4: #ccbc32;
+      --secondary-shade-3: #998d25;
+      --secondary-shade-2: #665e19;
+      --secondary-shade-1: #332f0c;
+      --secondary-tint-1: #ffed51;
+      --secondary-tint-2: #ffee65;
+      --secondary-tint-3: #fff18c;
+      --secondary-tint-4: #fff5b2;
+      --secondary-tint-5: #fffad9;
+      --secondary-10: rgba(255, 236, 62, 0.05);
+      --secondary-20: rgba(255, 236, 62, 0.1);
+
+      --accent: #FF007A; /* Using hyper hot pink as main brand accent */
+      --accent-glow: rgba(255, 0, 122, 0.2);
+      --accent-shade-5: #e6006e;
+      --accent-shade-4: #cc0062;
+      --accent-shade-3: #990049;
+      --accent-shade-2: #660031;
+      --accent-shade-1: #330018;
+      --accent-tint-1: #ff3395;
+      --accent-tint-2: #ff50a4;
+      --accent-tint-3: #ff80be;
+      --accent-tint-4: #ffb3d7;
+      --accent-tint-5: #ffe6f2;
+      --accent-10: rgba(255, 0, 122, 0.05);
+      --accent-20: rgba(255, 0, 122, 0.1);
+
+      /* Typography */
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      /* Smooth Scroll Offset */
+      --scroll-behavior: auto;
+    }
+
+    /* -------------------------------------------------------------
+       3. GENERAL RESET & BASE STYLING
+    ------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      opacity: 0; /* Preloader fade-in */
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    /* Hide cursor for custom cursor implementation on desktop */
+    @media (pointer: fine) {
+      body {
+        cursor: none;
+      }
+      a, button, .service-item, .project-image-wrap, .footer-warp-container, .back-to-top {
+        cursor: none !important;
+      }
+    }
+
+    ::selection {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--text);
+      border: 2px solid var(--bg);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    /* -------------------------------------------------------------
+       4. PRELOADER
+    ------------------------------------------------------------- */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: visibility 1.2s;
+    }
+
+    .loader-overlay.fade-out {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-bg-strips {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      pointer-events: none;
+    }
+
+    .loader-strip {
+      flex: 1;
+      height: 100%;
+      background-color: var(--bg);
+      transform: scaleY(1);
+      transform-origin: top;
+      transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+
+    .loader-overlay.fade-out .loader-strip {
+      transform: scaleY(0);
+    }
+    
+    .loader-overlay.fade-out .loader-strip:nth-child(1) { transition-delay: 0.1s; }
+    .loader-overlay.fade-out .loader-strip:nth-child(2) { transition-delay: 0.2s; }
+    .loader-overlay.fade-out .loader-strip:nth-child(3) { transition-delay: 0.3s; }
+
+    .loader-text-container {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s, filter 0.8s;
+    }
+
+    .loader-overlay.fade-out .loader-text-container {
+      transform: scale(1.15) translateY(-50px);
+      opacity: 0;
+      filter: blur(20px);
+    }
+
+    .loader-word {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 8rem);
+      letter-spacing: 0.15em;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--text);
+      position: relative;
+      clip-path: inset(100% 0 0 0);
+      animation: revealLoaderText 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes revealLoaderText {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .loader-word::before {
+      content: "CUBIQO";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--primary);
+      -webkit-text-stroke: 0px transparent;
+      clip-path: inset(100% 0 0 0);
+      animation: fillLoaderText 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+      text-shadow: 0 0 35px var(--primary-glow);
+    }
+
+    @keyframes fillLoaderText {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    /* -------------------------------------------------------------
+       5. CUSTOM CURSOR
+    ------------------------------------------------------------- */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      pointer-events: none;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.loaded .custom-cursor {
+      opacity: 1;
+    }
+
+    .cursor-ring {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--text);
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, background-color 0.3s;
+    }
+
+    .cursor-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+    }
+
+    .cursor-label {
+      position: absolute;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    /* Hovering interactives */
+    body.cursor-hovering-link .cursor-ring {
+      transform: scale(1.5);
+      border-color: var(--primary);
+    }
+    body.cursor-hovering-link .cursor-dot {
+      transform: scale(0);
+    }
+
+    /* Hovering projects */
+    body.cursor-hovering-project .cursor-ring {
+      transform: scale(2.4);
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    body.cursor-hovering-project .cursor-dot {
+      transform: scale(0);
+    }
+    body.cursor-hovering-project .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+      color: #fff;
+    }
+
+    /* Hide cursor completely on touch screens */
+    @media (max-width: 1024px) {
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       6. BUTTONS & LINK ANATOMY
+    ------------------------------------------------------------- */
+    .btn-premium {
+      position: relative;
+      background: var(--bg);
+      border: 2.5px solid var(--text); /* Solid thick navy border! */
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 1rem 2.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+      box-shadow: 4px 4px 0px var(--text); /* Neo-brutalist solid shadow */
+      text-decoration: none;
+    }
+
+    .btn-premium:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--text);
+      color: var(--text);
+      background-color: var(--secondary); /* High-contrast yellow on hover! */
+    }
+
+    .btn-premium:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--text);
+    }
+
+    .btn-premium.btn-secondary {
+      background-color: var(--primary); /* Hyper hot pink background by default */
+      color: #fff;
+    }
+
+    .btn-premium.btn-secondary:hover {
+      background-color: var(--secondary);
+      color: var(--text);
+    }
+
+    .btn-small {
+      padding: 0.6rem 1.4rem;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      box-shadow: 3px 3px 0px var(--text);
+    }
+    
+    .btn-small:hover {
+      box-shadow: 4px 4px 0px var(--text);
+    }
+
+    /* Underline from center hover */
+    .link-underline-center {
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .link-underline-center::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .link-underline-center:hover::after {
+      width: 100%;
+      left: 0;
+    }
+    /* -------------------------------------------------------------
+       7. NAVIGATION HEADER
+    ------------------------------------------------------------- */    .header-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s, backdrop-filter 0.4s, border-color 0.4s, padding 0.4s;
+      border-bottom: 2px solid transparent;
+    }
+
+    body.loaded .header-nav {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    .header-nav.scrolled {
+      background-color: rgba(250, 250, 249, 0.85); /* Pristine light glass */
+      backdrop-filter: blur(15px);
+      border-bottom: 2.5px solid var(--text); /* Royal navy solid border */
+      padding: 1.2rem 5vw;
+    }
+
+    .logo a {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      text-decoration: none;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-link:hover {
+      color: var(--cobalt);
+    }
+
+    .nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid var(--text);
+      background-color: transparent;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--text);
+      transform: translateY(101%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: -1;
+    }
+
+    .nav-btn:hover {
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .nav-btn:hover::before {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       8. HERO SECTION
+    ------------------------------------------------------------- */    .hero-section {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5vw 4rem 5vw;
+      position: relative;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .hero-bg-parallax {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      background-color: var(--bg); /* Light paper off-white background */
+    }
+
+    .glow-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.08;
+      mix-blend-mode: multiply;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      top: 15%;
+      left: 10%;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, var(--cobalt) 0%, transparent 70%);
+    }
+
+    .blob-2 {
+      bottom: 10%;
+      right: 10%;
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    }
+
+    .grid-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(8, 14, 38, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 14, 38, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center;
+      mask-image: radial-gradient(circle, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle, black 40%, transparent 85%);
+    }
+
+    /* -------------------------------------------------------------
+       X. INTERACTIVE WEB3 DOODLES & GLASS CARDS (Inspired by References)
+    ------------------------------------------------------------- */
+    .hero-layout-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-playground-interactive {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-playground-interactive {
+        height: 400px;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Floating elements dynamics */
+    .float-element {
+      will-change: transform;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(1.5deg); }
+    }
+
+    @keyframes float-fast {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+
+    .float-1 {
+      position: absolute;
+      top: 5%;
+      left: 0%;
+      width: 270px;
+      animation: float-slow 6s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .float-2 {
+      position: absolute;
+      bottom: 12%;
+      right: 0%;
+      width: 280px;
+      animation: float-slow 8s ease-in-out infinite 1s;
+      z-index: 2;
+    }
+
+    .float-3 { animation: float-fast 5s ease-in-out infinite 0.5s; }
+    .float-4 { animation: float-fast 6s ease-in-out infinite 1.2s; }
+    .float-5 { animation: float-fast 5.5s ease-in-out infinite; }
+    .float-6 { animation: float-slow 7s ease-in-out infinite 2s; }
+    /* Glass Card Details */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9); /* Legible, glossy white card background */
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 2.5px solid var(--text); /* Solid thick navy outlines */
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px var(--text); /* Neo-brutalist offset shadow */
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.4s;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0px var(--text);
+      border-color: var(--primary);
+    }
+
+    .card-glass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 2.5px solid var(--text);
+      background: rgba(8, 14, 38, 0.02);
+    }
+    
+    .card-avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    
+    .card-avatar-wrap img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cobalt);
+      object-fit: cover;
+    }
+    
+    .avatar-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .avatar-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .avatar-points {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: rgba(8, 14, 38, 0.6);
+    }
+    
+    .card-status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      background: rgba(13, 53, 255, 0.1);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--cobalt);
+    }
+    
+    .card-status-badge.purple {
+      color: var(--primary);
+      background: rgba(255, 0, 122, 0.1);
+      border: 1.5px solid var(--primary);
+    }
+
+    .card-glass-body {
+      padding: 1.2rem;
+    }
+
+    .card-glass-body h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .card-data-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .card-data-row .lbl {
+      color: rgba(8, 14, 38, 0.5);
+    }
+
+    .card-data-row .val {
+      font-weight: 700;
+    }
+
+    .accent-txt { color: var(--accent); }
+    .secondary-txt { color: var(--secondary); }
+    .pink-txt { color: var(--primary); }
+
+    /* Doodle Speech bubble styling (Image 1 & 2 inspired) */
+    .doodle-speech {
+      position: absolute;
+      background-color: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border: 2.5px solid var(--text);
+      border-radius: 12px 12px 12px 0px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--text);
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .doodle-speech.lime {
+      background-color: var(--cobalt);
+      color: #fff;
+      border-radius: 12px 12px 0px 12px;
+      border: 2.5px solid var(--text);
+      box-shadow: 3px 3px 0px var(--text);
+    }
+
+    .doodle-speech.yellow {
+      background-color: var(--secondary);
+      color: var(--text);
+      border-radius: 0px 12px 12px 12px;
+      border: 2.5px solid var(--text);
+      box-shadow: 3px 3px 0px var(--text);
+    }
+
+    /* Green outline rotating stamp (Image 2 style) */
+    .doodle-stamp {
+      position: absolute;
+      animation: spin-stamp 15s linear infinite;
+    }
+
+    @keyframes spin-stamp {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scribble vector loops & shapes */
+    .scribble-wrap {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+    }
+    
+    .scribble-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Underline and Circle animation bounds */
+    .scribble-wrap path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawScribble 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 1s;
+    }
+
+    @keyframes drawScribble {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      color: var(--accent);
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.loaded .hero-label {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.4s;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 11vw, 10rem);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.03em;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .hero-char {
+      display: inline-block;
+      font-variation-settings: "wght" 800;
+      will-change: filter, opacity, transform;
+    }
+
+    .hero-description {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      margin-bottom: 3.5rem;
+      color: rgba(8, 14, 38, 0.85); /* Legible navy blue body text */
+    }
+
+    .hero-word {
+      display: inline-block;
+      will-change: opacity, transform;
+    }
+
+    .hero-cta-wrap {
+      will-change: opacity, transform;
+    }
+
+    /* -------------------------------------------------------------
+       9. TICKER STRIP
+    ------------------------------------------------------------- */
+    .ticker-section {
+      position: relative;
+      width: 100vw;
+      overflow: hidden;
+      padding: 4rem 0;
+      z-index: 10;
+    }
+
+    .ticker-band {
+      background-color: var(--secondary);
+      transform: rotate(-1.5deg) scale(1.02);
+      padding: 1.5rem 0;
+      display: flex;
+      overflow: hidden;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerInfinite 25s linear infinite;
+    }
+
+    .ticker-band:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-content {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      padding-right: 3.5rem;
+    }
+
+    .ticker-content span {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.5vw, 3rem);
+      color: #0D0D0D;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      color: var(--primary) !important;
+      text-shadow: 0 0 10px rgba(255, 62, 255, 0.6);
+    }
+
+    @keyframes tickerInfinite {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* -------------------------------------------------------------
+       10. GENERAL SCROLL ENTRANCE STYLES (Below Fold)
+    ------------------------------------------------------------- */
+    .reveal-up {
+      opacity: 1;
+      transform: none;
+      will-change: transform, opacity;
+    }
+
+    /* -------------------------------------------------------------
+       11. FEATURED WORK
+    ------------------------------------------------------------- */
+    .section-container {
+      padding: 8rem 5vw;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-header {
+      margin-bottom: 6rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .work-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12rem;
+    }
+
+    .project-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6vw;
+      position: relative;
+    }
+
+    .project-card.align-right {
+      flex-direction: row-reverse;
+    }
+
+    .project-image-wrap {
+      flex: 1.25;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10.5;
+      background-color: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.4s ease;
+      will-change: transform;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .project-image-wrap:hover {
+      border-color: var(--accent-40);
+    }
+
+    .project-image-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    .project-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(35%);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
+    }
+
+    .project-image-wrap:hover img {
+      transform: scale(1.08);
+      filter: grayscale(0%);
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 62, 255, 0.9) 0%, rgba(62, 255, 207, 0.9) 100%);
+      mix-blend-mode: overlay;
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .project-image-wrap:hover .project-overlay {
+      opacity: 0.75;
+    }
+
+    .project-image-title-overlay {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      z-index: 10;
+      pointer-events: none;
+      transform: translate3d(0, 0, 40px);
+      transform-style: preserve-3d;
+    }
+
+    .project-lifted-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      color: var(--text);
+      margin: 0;
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.95);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      line-height: 1;
+    }
+
+    .project-image-wrap:hover .project-lifted-title {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .project-text-wrap {
+      flex: 0.85;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--primary);
+      text-shadow: 0 0 10px rgba(255, 62, 255, 0.2);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .project-card-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .project-card:hover .project-card-title {
+      color: var(--primary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background-color: rgba(8, 14, 38, 0.04);
+      border: 1.5px solid var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      color: rgba(8, 14, 38, 0.85); /* Highly legible midnight navy body text */
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Scrolling Entrances from Outside Edge */
+    .project-card .project-image-wrap,
+    .project-card .project-text-wrap {
+      opacity: 0;
+      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card.align-left .project-image-wrap {
+      transform: translateX(-150px) translateY(30px) rotate(-1deg);
+    }
+    .project-card.align-left .project-text-wrap {
+      transform: translateX(150px) translateY(30px);
+    }
+
+    .project-card.align-right .project-image-wrap {
+      transform: translateX(150px) translateY(30px) rotate(1deg);
+    }
+    .project-card.align-right .project-text-wrap {
+      transform: translateX(-150px) translateY(30px);
+    }
+
+    .project-card.in-view .project-image-wrap,
+    .project-card.in-view .project-text-wrap {
+      opacity: 1;
+      transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    @media (max-width: 992px) {
+      .work-grid {
+        gap: 8rem;
+      }
+      .project-card {
+        flex-direction: column !important;
+        gap: 3rem;
+      }
+      .project-card.align-left .project-image-wrap,
+      .project-card.align-left .project-text-wrap,
+      .project-card.align-right .project-image-wrap,
+      .project-card.align-right .project-text-wrap {
+      }
+      .project-image-wrap {
+        width: 100%;
+        flex: none;
+      }
+      .project-text-wrap {
+        width: 100%;
+        flex: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       12. PHILOSOPHY
+    ------------------------------------------------------------- */
+    .philosophy-section {
+      background-color: var(--bg);
+      border-top: 2.5px solid var(--text);
+      border-bottom: 2.5px solid var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy-grid-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(rgba(8, 14, 38, 0.15) 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .philosophy-quote-container {
+      margin-bottom: 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4.8vw, 4.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+
+    .philosophy-line {
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .philosophy-line.line-1 {
+      color: var(--primary);
+      text-shadow: 0 0 40px rgba(255, 62, 255, 0.15);
+    }
+
+    .philosophy-line.line-2 {
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(62, 255, 207, 0.15);
+    }
+
+    .philosophy-word {
+      display: inline-block;
+      opacity: 0.08;
+      transform: translateY(12px) scale(0.96);
+      filter: blur(4px);
+      will-change: opacity, transform, filter;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .philosophy-word.word-in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+
+    .philosophy-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .philosophy-body {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .philosophy-text-lead {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .philosophy-text-body {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: rgba(8, 14, 38, 0.7);
+      line-height: 1.8;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* -------------------------------------------------------------
+       13. SERVICES
+    ------------------------------------------------------------- */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 4rem;
+    }
+
+    .service-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 3rem 2rem;
+      border-bottom: 2px solid var(--text);
+      cursor: pointer;
+      overflow: hidden;
+      background: transparent;
+      transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-item:first-child {
+      border-top: 2px solid var(--text);
+    }
+
+    /* Service item individual brand colors */
+    .service-item:nth-child(1) {
+      /* Branding & Design: Hot Pink */
+      --service-color: var(--primary);
+      --service-color-glow: rgba(255, 0, 122, 0.08);
+      --service-contrast: #fff;
+    }
+    .service-item:nth-child(2) {
+      /* Web Development: Cobalt Blue */
+      --service-color: var(--cobalt);
+      --service-color-glow: rgba(13, 53, 255, 0.08);
+      --service-contrast: #fff;
+    }
+    .service-item:nth-child(3) {
+      /* E-Commerce Solutions: Acid Yellow */
+      --service-color: var(--secondary);
+      --service-color-glow: rgba(255, 236, 62, 0.15);
+      --service-contrast: #000;
+    }
+    .service-item:nth-child(4) {
+      /* UI / UX Design: Neon Green */
+      --service-color: #3EFF8B;
+      --service-color-glow: rgba(62, 255, 139, 0.08);
+      --service-contrast: #000;
+    }
+    .service-item:nth-child(5) {
+      /* Marketing: Tangerine Orange */
+      --service-color: #FF5A3E;
+      --service-color-glow: rgba(255, 90, 62, 0.08);
+      --service-contrast: #fff;
+    }
+    .service-item:nth-child(6) {
+      /* Creative Content: Light Paper Pink */
+      --service-color: #FFB3D7;
+      --service-color-glow: rgba(255, 179, 215, 0.12);
+      --service-contrast: #000;
+    }
+
+    .service-item:hover {
+      border-bottom-color: var(--service-color);
+    }
+
+    .service-main-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .service-hover-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--service-color-glow) 0%, transparent 100%);
+      opacity: 0;
+      transform: scaleX(0.95);
+      transform-origin: left;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .service-item:hover .service-hover-bg {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .service-num-wrap {
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-item:hover .service-num-wrap {
+      transform: scale(1.1);
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--service-color);
+      opacity: 0.7;
+      transition: opacity 0.4s ease, color 0.4s ease;
+    }
+
+    .service-item:hover .service-num {
+      opacity: 1;
+    }
+
+    .service-title-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-left: 4vw;
+      z-index: 2;
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+      margin: 0;
+      color: var(--text);
+      transition: color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-item:hover .service-title {
+      color: var(--service-color);
+      transform: translateX(10px);
+    }
+
+    .service-descriptor {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+      color: var(--cobalt);
+      opacity: 0.65;
+      letter-spacing: 0.05em;
+      transition: opacity 0.3s ease, color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-item:hover .service-descriptor {
+      opacity: 1;
+      color: var(--text);
+      transform: translateX(15px);
+    }
+
+    .service-arrow {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: rgba(8, 14, 38, 0.3);
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+    }
+
+    .service-item:hover .service-arrow {
+      transform: translateX(5px) rotate(45deg) scale(1.1);
+      color: var(--service-color);
+    }
+
+    /* Accordion Expand Area */
+    .service-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      z-index: 2;
+    }
+
+    .service-item.active .service-details {
+      grid-template-rows: 1fr;
+      padding-top: 2rem;
+    }
+
+    .service-details-inner {
+      overflow: hidden;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-left: calc(4vw + 3rem);
+      padding-bottom: 0.5rem;
+    }
+
+    .service-tag-item {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.5rem 1.2rem;
+      border: 1.5px solid rgba(8, 14, 38, 0.15);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(5px);
+      color: var(--text);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-tag-item:hover {
+      background: var(--service-color) !important;
+      border-color: var(--service-color) !important;
+      color: var(--service-contrast) !important;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 15px var(--service-color-glow);
+    }
+
+    /* Arrow transition when active */
+    .service-item.active .service-arrow {
+      transform: rotate(90deg) scale(1.1);
+      color: var(--service-color);
+    }
+
+    @media (max-width: 768px) {
+      .service-item {
+        padding: 2rem 1rem;
+      }
+      .service-title-container {
+        margin-left: 1.5rem;
+        gap: 0.25rem;
+      }
+      .service-title {
+        font-size: 1.3rem;
+      }
+      .service-descriptor {
+        font-size: 0.7rem;
+        opacity: 0.8;
+      }
+      .service-arrow {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       13B. SCROLL-TILTED GRID (PORTFOLIO EXPERIENTIAL INTERACTIVE)
+    ------------------------------------------------------------- */
+    .editorial-grid-experience {
+      margin-top: 4rem;
+      margin-bottom: 8rem;
+      padding: 0 2rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .scroll-tilted-grid-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .scroll-tilted-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    
+    .tilted-tile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: visible;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    
+    .tilted-tile-inner {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      will-change: transform, filter;
+      background-color: var(--card-bg);
+      border: 1px solid rgba(8, 14, 38, 0.1);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      /* Initial state */
+      filter: blur(8px) brightness(0) contrast(4);
+    }
+    
+    .tile-left .tilted-tile-inner {
+      transform-origin: center center;
+    }
+    
+    .tile-right .tilted-tile-inner {
+      transform-origin: center center;
+    }
+
+    @media (max-width: 768px) {
+      .scroll-tilted-grid {
+        gap: 2.5rem;
+      }
+      .editorial-grid-experience {
+        margin-top: 2rem;
+        margin-bottom: 4rem;
+        padding: 0 1rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       14. PROCESS (Horizontal Scroll Section)
+    ------------------------------------------------------------- */
+    .process-scroll-container {
+      position: relative;
+      width: 100%;
+      height: 100vh; /* Normal viewport height */
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .process-sticky {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .process-horizontal {
+      display: flex;
+      will-change: transform;
+      padding-left: 5vw;
+      padding-right: 25vw;
+      gap: 6vw;
+    }
+
+    .process-card-horizontal {
+      position: relative;
+      width: 70vw;
+      max-width: 680px;
+      height: 55vh;
+      background: var(--bg);
+      border: 3px solid var(--text);
+      box-shadow: 6px 6px 0px var(--text);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      padding: clamp(2rem, 5vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+
+    /* Tint backgrounds cycle variables */
+    .step-1 { --step-color: var(--primary); }
+    .step-2 { --step-color: var(--cobalt); }
+    .step-3 { --step-color: var(--secondary); }
+    .step-4 { --step-color: #FF5A3E; } /* Neon coral shade */
+    .step-5 { --step-color: var(--primary); }
+    .step-6 { --step-color: var(--cobalt); }
+
+    .step-bg-glow {
+      position: absolute;
+      top: -30%;
+      right: -30%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--step-color) 0%, transparent 70%);
+      filter: blur(90px);
+      opacity: 0.07;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+
+    .process-card-horizontal:hover {
+      border-color: var(--step-color);
+      box-shadow: 12px 12px 0px var(--step-color);
+      transform: translateY(-5px);
+    }
+
+    .process-card-horizontal:hover .step-bg-glow {
+      opacity: 0.18;
+    }
+
+    .step-huge-num {
+      position: absolute;
+      top: -30px;
+      left: -20px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(8rem, 20vw, 15rem);
+      color: var(--step-color);
+      opacity: 0.08;
+      pointer-events: none;
+      line-height: 0.8;
+      z-index: 1;
+      transition: opacity 0.4s, color 0.4s;
+    }
+
+    .process-card-horizontal:hover .step-huge-num {
+      opacity: 0.22;
+    }
+
+    .step-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--step-color);
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 1.2rem 0;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: rgba(8, 14, 38, 0.78);
+      margin: 0;
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .process-card-horizontal {
+        width: 85vw;
+        height: 60vh;
+        padding: 2rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       15. FOOTER
+    ------------------------------------------------------------- */
+    .footer-section {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg);
+      border-top: 2.5px solid var(--text);
+      padding: 7rem 5vw 2.5rem 5vw;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .footer-warp-container {
+      width: 100%;
+      margin-bottom: 6rem;
+    }
+
+    .footer-warp-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .footer-huge-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 200px;
+      letter-spacing: 0.05em;
+      fill: var(--primary);
+      filter: drop-shadow(0 15px 45px var(--primary-glow));
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-label {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--cobalt);
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-nav-link {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+      color: var(--text);
+      text-decoration: none;
+      width: fit-content;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .footer-nav-link:hover {
+      color: var(--primary);
+    }
+
+    .footer-nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .footer-nav-link:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .clocks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .clock-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--text);
+      padding-bottom: 0.8rem;
+    }
+
+    .clock-city {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--text);
+    }
+
+    .clock-time {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2.5px solid var(--text);
+      padding-top: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(8, 14, 38, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+    }
+
+    .back-to-top {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .back-to-top:hover {
+      color: var(--accent);
+    }
+
+    .back-to-top .arrow-up {
+      display: inline-block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .back-to-top:hover .arrow-up {
+      transform: translateY(-6px);
+    }
+
+    /* -------------------------------------------------------------
+       16. INTERACTIVE PAPER CUTOUT LETTERS PLAYGROUND
+    ------------------------------------------------------------- */
+    .paper-cutout-letters-container {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 24vw, 300px);
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+      overflow: visible;
+      perspective: 1200px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .paper-cutout-letter {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(70px, 11vw, 130px);
+      height: clamp(85px, 13vw, 155px);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3.2rem, 8vw, 7.5rem);
+      color: var(--text);
+      cursor: grab;
+      will-change: transform;
+      border: 3.5px solid var(--text);
+      
+      /* Fully disable selection highlights and outlines */
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-user-drag: none;
+
+      /* Tactile construction paper layered drop shadows */
+      box-shadow: 
+        inset 2px 2px 0px rgba(255, 255, 255, 0.45), 
+        inset -2px -2px 0px rgba(0, 0, 0, 0.12),
+        4px 8px 16px rgba(8, 14, 38, 0.15), 
+        2px 4px 6px rgba(8, 14, 38, 0.1);
+      z-index: 10;
+      transition: box-shadow 0.2s, transform 0.15s;
+      
+      /* Fibrous raw paper texture overlay */
+      background-image: 
+        linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%, rgba(0,0,0,0.08) 100%),
+        repeating-linear-gradient(2deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(92deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 4px);
+    }
+
+    .paper-cutout-letter::selection {
+      background: transparent;
+    }
+
+    /* Rotation Handle Styling */
+    .rotate-handle {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 28px;
+      height: 28px;
+      background-color: var(--text);
+      color: var(--bg);
+      border: 2px solid var(--text);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: alias;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+      z-index: 25;
+      box-shadow: 0 4px 10px rgba(8, 14, 38, 0.15);
+      pointer-events: auto;
+    }
+
+    .paper-cutout-letter:hover .rotate-handle {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .rotate-handle:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: scale(1.15);
+    }
+
+    .paper-cutout-letter:active {
+      cursor: grabbing;
+      box-shadow: 
+        inset 2px 2px 0px rgba(255, 255, 255, 0.5), 
+        inset -2px -2px 0px rgba(0, 0, 0, 0.15),
+        12px 24px 38px rgba(8, 14, 38, 0.26), 
+        6px 12px 16px rgba(8, 14, 38, 0.15);
+      z-index: 1000 !important;
+    }
+
+    /* Individual Custom Scissor-cut Paper Shapes, Positions & Colors */
+    .letter-c {
+      left: 0%;
+      top: 10%;
+      background-color: var(--primary); /* Hyper hot pink */
+      border-radius: 65% 35% 55% 45% / 40% 60% 40% 60%;
+      transform: rotate(-8deg);
+    }
+    .letter-u {
+      left: 16%;
+      top: 3%;
+      background-color: var(--cobalt); /* Vibrant cobalt */
+      color: #FFF;
+      border-radius: 15% 20% 85% 80% / 15% 15% 85% 85%;
+      transform: rotate(6deg);
+    }
+    .letter-b {
+      left: 31%;
+      top: 15%;
+      background-color: var(--secondary); /* Acid yellow */
+      border-radius: 45% 75% 35% 45% / 45% 45% 75% 55%;
+      transform: rotate(-4deg);
+    }
+    .letter-i {
+      left: 47%;
+      top: 4%;
+      background-color: #FF5A3E; /* Tangerine orange */
+      border-radius: 12px 15px 14px 11px;
+      transform: rotate(7deg);
+      width: clamp(45px, 7.5vw, 85px);
+    }
+    .letter-q {
+      left: 58%;
+      top: 18%;
+      background-color: #3EFF8B; /* Bright neon green */
+      border-radius: 85% 85% 85% 25% / 85% 85% 85% 45%;
+      transform: rotate(-7deg);
+    }
+    .letter-o {
+      left: 74%;
+      top: 8%;
+      background-color: #FFB3D7; /* Light paper pink */
+      border-radius: 46% 54% 48% 52% / 53% 47% 53% 47%;
+      transform: rotate(5deg);
+    }
+
+    /* Interactive instruction hint label */
+    .cutout-playground-hint {
+      position: absolute;
+      bottom: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(8, 14, 38, 0.55);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      animation: pulseHint 3s infinite ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* -------------------------------------------------------------
+       17. THE BRAND ENGINE LAB (Interactive ROI Simulator)
+    ------------------------------------------------------------- */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4vw;
+      align-items: stretch;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 992px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .lab-panel-inputs {
+      background-color: var(--bg);
+      border: 3.5px solid var(--text);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 2.8vw, 2.5rem);
+      box-shadow: 6px 6px 0px var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-label {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      background-color: var(--secondary);
+      border: 2.5px solid var(--text);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0px var(--text);
+    }
+
+    /* Tactile Brutalist Sliders */
+    .brutalist-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--bg);
+      border: 2.5px solid var(--text);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .brutalist-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border: 2.5px solid var(--text);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--text);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .brutalist-slider::-webkit-slider-thumb:hover {
+      background: var(--secondary);
+      transform: scale(1.15);
+    }
+
+    .brutalist-slider::-webkit-slider-thumb:active {
+      background: var(--cobalt);
+    }
+
+    .lab-panel-outputs {
+      background-color: var(--text);
+      color: var(--bg);
+      border: 3.5px solid var(--text);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 2.8vw, 2.5rem);
+      box-shadow: 6px 6px 0px var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-output-header {
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 1.2rem;
+    }
+
+    .lab-output-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .lab-output-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      animation: pulseDot 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .output-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .output-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(250, 250, 249, 0.6);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .output-value-massive {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.8vw, 3.8rem);
+      line-height: 0.95;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .output-value-sub {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      line-height: 1;
+      color: var(--secondary);
+    }
+
+    .output-value-mini {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #3EFF8B;
+    }
+
+    /* -------------------------------------------------------------
+       18. THE CREATIVE COUNCIL (Team Profiles)
+    ------------------------------------------------------------- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3vw;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 900px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .team-card {
+      background-color: var(--bg);
+      border: 3.5px solid var(--text);
+      border-radius: 16px;
+      padding: clamp(1.8rem, 3vw, 2.5rem);
+      box-shadow: 6px 6px 0px var(--text);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 12px 12px 0px var(--primary);
+      border-color: var(--primary);
+    }
+
+    .team-avatar-frame {
+      width: 100%;
+      height: 240px;
+      border: 3px solid var(--text);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background-color: var(--secondary);
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+      /* Graphic paper shred overlays inside empty frames */
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(8, 14, 38, 0.05) 0px, rgba(8, 14, 38, 0.05) 2px, transparent 2px, transparent 10px);
+    }
+
+    .team-avatar-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .team-card:hover .team-avatar-svg {
+      transform: scale(1.08) rotate(2deg);
+    }
+
+    .team-role-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--bg);
+      background-color: var(--text);
+      border: 1.5px solid var(--text);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      box-shadow: 2px 2px 0px var(--primary);
+    }
+
+    .team-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .team-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+
+    .team-bio {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(8, 14, 38, 0.8);
+      margin: 0;
+    }
+
+    /* -------------------------------------------------------------
+       19. CUSTOM BRIEF BUILDER SECTION
+    ------------------------------------------------------------- */
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4vw;
+      align-items: stretch;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 992px) {
+      .brief-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .brief-form-panel {
+      background-color: var(--bg);
+      border: 3.5px solid var(--text);
+      border-radius: 16px;
+      padding: clamp(1.8rem, 4vw, 3rem);
+      box-shadow: 6px 6px 0px var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .brief-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .brief-group-label {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brief-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .brief-toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brief-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg);
+      border: 2.5px solid var(--text);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 3px 3px 0px var(--text);
+    }
+
+    .brief-toggle-btn.selected {
+      background-color: var(--secondary);
+      box-shadow: 1px 1px 0px var(--text);
+      transform: translate(2px, 2px);
+      border-color: var(--text);
+    }
+
+    .brief-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .brief-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 1rem;
+      background-color: var(--bg);
+      border: 2.5px solid var(--text);
+      border-radius: 8px;
+      outline: none;
+      width: 100%;
+      color: var(--text);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .brief-input:focus {
+      border-color: var(--primary);
+      box-shadow: 4px 4px 0px var(--text);
+    }
+
+    .brief-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Receipt Output style */
+    .brief-receipt-panel {
+      background-color: #FAFAF9;
+      background-image: 
+        radial-gradient(var(--text) 0.5px, transparent 0.5px);
+      background-size: 15px 15px;
+      border: 3.5px solid var(--text);
+      border-radius: 16px;
+      padding: clamp(1.8rem, 3.5vw, 2.8rem);
+      box-shadow: 8px 8px 0px var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      position: relative;
+    }
+
+    .receipt-spikes {
+      position: absolute;
+      top: -3.5px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background-color: var(--bg);
+      clip-path: polygon(0% 0%, 5% 100%, 10% 0%, 15% 100%, 20% 0%, 25% 100%, 30% 0%, 35% 100%, 40% 0%, 45% 100%, 50% 0%, 55% 100%, 60% 0%, 65% 100%, 70% 0%, 75% 100%, 80% 0%, 85% 100%, 90% 0%, 95% 100%, 100% 0%);
+    }
+
+    .receipt-header {
+      border-bottom: 2px dashed var(--text);
+      padding-bottom: 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .receipt-brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .receipt-code-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(8, 14, 38, 0.6);
+    }
+
+    .receipt-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      border-bottom: 1px dotted rgba(8, 14, 38, 0.15);
+      padding-bottom: 0.5rem;
+    }
+
+    .receipt-row-label {
+      color: rgba(8, 14, 38, 0.6);
+    }
+
+    .receipt-row-value {
+      font-weight: 700;
+      color: var(--text);
+      max-width: 60%;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .receipt-total-wrap {
+      border-top: 2px dashed var(--text);
+      padding-top: 1.5rem;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .receipt-total-label {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .receipt-total-val {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-brutalist-engage {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 1.1rem;
+      background-color: var(--primary);
+      color: #FFF;
+      border: 3.5px solid var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--text);
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-brutalist-engage:hover {
+      background-color: var(--secondary);
+      color: var(--text);
+      box-shadow: 6px 6px 0px var(--text);
+      transform: translate(-2px, -2px);
+    }
+
+    .btn-brutalist-engage:active {
+      box-shadow: 2px 2px 0px var(--text);
+      transform: translate(1px, 1px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- -------------------------------------------------------------
+     A. PRELOADER
+  -------------------------------------------------------------- -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-bg-strips">
+      <div class="loader-strip"></div>
+      <div class="loader-strip"></div>
+      <div class="loader-strip"></div>
+    </div>
+    <div class="loader-text-container">
+      <div class="loader-word">CUBIQO</div>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------------
+     B. CUSTOM CURSOR
+  -------------------------------------------------------------- -->
+  <div class="custom-cursor" id="custom-cursor">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label">View →</span>
+  </div>
+
+  <!-- -------------------------------------------------------------
+     C. HEADER NAVIGATION
+  -------------------------------------------------------------- -->
+  <header class="header-nav" id="header-nav">
+    <div class="logo">
+      <a href="#" class="cursor-hover-link">
+        CUBIQO<span class="logo-dot"></span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="nav-link cursor-hover-link link-underline-center">Home</a>
+      <a href="#services" class="nav-link cursor-hover-link link-underline-center">Services</a>
+      <a href="#work" class="nav-link cursor-hover-link link-underline-center">Portfolio / Work</a>
+      <a href="#philosophy" class="nav-link cursor-hover-link link-underline-center">About Us</a>
+    </nav>
+    <a href="mailto:hello@cubiqo.com" class="nav-btn cursor-hover-link" id="nav-contact-cta">
+      <span>[ HIRE CUBIQO ]</span>
+    </a>
+  </header>
+
+  <!-- -------------------------------------------------------------
+     1. HERO SECTION
+  -------------------------------------------------------------- -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-parallax" id="hero-parallax">
+      <div class="glow-blob blob-1"></div>
+      <div class="glow-blob blob-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    
+    <div class="hero-layout-wrapper">
+      <div class="hero-container">
+        <div class="paper-cutout-letters-container" id="hero-headline" aria-label="CUBIQO">
+          <div class="paper-cutout-letter letter-c" data-letter="C">C</div>
+          <div class="paper-cutout-letter letter-u" data-letter="U">U</div>
+          <div class="paper-cutout-letter letter-b" data-letter="B">B</div>
+          <div class="paper-cutout-letter letter-i" data-letter="I">I</div>
+          <div class="paper-cutout-letter letter-q" data-letter="Q">Q</div>
+          <div class="paper-cutout-letter letter-o" data-letter="O">O</div>
+          <div class="cutout-playground-hint">
+            [ DRAG LETTERS // SCROLL WHEEL OR DBLCLICK TO RESIZE ] // 
+            <a href="#" class="cursor-hover-link" id="reset-playground-btn" style="pointer-events: auto; color: var(--primary); text-decoration: underline; font-weight: bold; margin-left: 5px;">[ RESET PLAYGROUND ]</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     2. TICKER STRIP
+  -------------------------------------------------------------- -->
+  <section class="ticker-section" id="ticker">
+    <div class="ticker-band">
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>HIGH-END DEVELOPMENT</span>
+          <span class="ticker-dot">•</span>
+          <span>CREATIVE STRATEGY</span>
+          <span class="ticker-dot">•</span>
+          <span>ULTRA-PREMIUM DESIGN</span>
+          <span class="ticker-dot">•</span>
+          <span>PERFORMANCE ENGINEERING</span>
+          <span class="ticker-dot">•</span>
+          <span>SCALING VENTURES</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="ticker-content">
+          <span>HIGH-END DEVELOPMENT</span>
+          <span class="ticker-dot">•</span>
+          <span>CREATIVE STRATEGY</span>
+          <span class="ticker-dot">•</span>
+          <span>ULTRA-PREMIUM DESIGN</span>
+          <span class="ticker-dot">•</span>
+          <span>PERFORMANCE ENGINEERING</span>
+          <span class="ticker-dot">•</span>
+          <span>SCALING VENTURES</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     3. FEATURED WORK / PORTFOLIO
+  -------------------------------------------------------------- -->
+  <section class="section-container" id="work">
+    <div class="section-header reveal-up">
+      <span class="section-tag">[ SELECTED PORTFOLIO ]</span>
+      <h2 class="section-title">Selected scaling engines.</h2>
+    </div>
+
+
+    <!-- Scroll-Tilted Grid Photo Slide Experience -->
+    <div class="editorial-grid-experience reveal-up">
+      <div class="scroll-tilted-grid-container">
+        <div class="scroll-tilted-grid">
+          <!-- Row 1 -->
+          <div class="tilted-tile tile-left">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+          <div class="tilted-tile tile-right">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+          
+          <!-- Row 2 -->
+          <div class="tilted-tile tile-left">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+          <div class="tilted-tile tile-right">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+          
+          <!-- Row 3 -->
+          <div class="tilted-tile tile-left">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+          <div class="tilted-tile tile-right">
+            <div class="tilted-tile-inner" style="background-image: url('https://images.unsplash.com/photo-1527066579998-db4e962f6a73?auto=format&fit=crop&q=80&w=600');"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     4. PHILOSOPHY
+  -------------------------------------------------------------- -->
+  <section class="philosophy-section section-container" id="philosophy">
+    <div class="philosophy-grid-bg"></div>
+    <div class="philosophy-quote-container reveal-up">
+      <div class="philosophy-quote">
+        <span class="philosophy-line line-1">WE REJECT DIGITAL NOISE.</span>
+        <span class="philosophy-line line-2">WE BUILD BRANDS THAT LEAD.</span>
+      </div>
+    </div>
+    <div class="philosophy-body reveal-up">
+      <div class="philosophy-text-lead">
+        At CUBIQO, we create powerful digital experiences for ambitious brands ready to stand out and scale. From branding and graphic design to websites, Shopify stores, UI/UX, and marketing — we build systems designed to make businesses impossible to ignore.
+      </div>
+      <div class="philosophy-text-body">
+        <p>We don’t deliver generic templates or forgettable visuals. We craft bold identities, immersive designs, high-performing websites, and strategic experiences that connect with audiences and leave lasting impressions.</p>
+        <p>By combining creative thinking, modern design, and conversion-focused strategy, we transform ideas into growth-driven digital assets that attract attention, build trust, and drive real results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     5. SERVICES
+  -------------------------------------------------------------- -->
+  <section class="section-container" id="services">
+    <div class="section-header reveal-up">
+      <span class="section-tag">[ CORE CAPABILITIES ]</span>
+      <h2 class="section-title">Engines we operate.</h2>
+    </div>
+    <div class="services-list">
+      <!-- Service 1: Branding & Design -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[01]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">Branding & Design</h3>
+            <span class="service-descriptor">// LOGO DESIGN / BRAND IDENTITY / BRAND GUIDELINES / PACKAGING</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Logo Design</span>
+              <span class="service-tag-item">Brand Identity Design</span>
+              <span class="service-tag-item">Brand Guidelines</span>
+              <span class="service-tag-item">Packaging Design</span>
+              <span class="service-tag-item">Social Media Creatives</span>
+              <span class="service-tag-item">Poster & Ad Designs</span>
+              <span class="service-tag-item">Business Cards & Marketing Materials</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2: Web Development -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[02]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">Web Development</h3>
+            <span class="service-descriptor">// BUSINESS SITES / PORTFOLIO / CUSTOM DEV / WEB APPS</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Business Websites</span>
+              <span class="service-tag-item">Portfolio Websites</span>
+              <span class="service-tag-item">Landing Pages</span>
+              <span class="service-tag-item">Custom Website Development</span>
+              <span class="service-tag-item">Responsive Website Design</span>
+              <span class="service-tag-item">Website Redesign</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 3: E-Commerce Solutions -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[03]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">E-Commerce Solutions</h3>
+            <span class="service-descriptor">// SHOPIFY / CUSTOM RETAIL STOREFRONTS / OPTIMIZATION</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Shopify Store Setup</span>
+              <span class="service-tag-item">Shopify Custom Design</span>
+              <span class="service-tag-item">Product Page Design</span>
+              <span class="service-tag-item">Store Optimization</span>
+              <span class="service-tag-item">Payment & Shipping Integration</span>
+              <span class="service-tag-item">Conversion Focused E-commerce Sites</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 4: UI / UX Design -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[04]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">UI / UX Design</h3>
+            <span class="service-descriptor">// MOBILE APPS / WIREFRAMING / PROTOTYPING / SYSTEMS</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Website UI Design</span>
+              <span class="service-tag-item">Mobile App UI Design</span>
+              <span class="service-tag-item">Wireframing</span>
+              <span class="service-tag-item">User Experience Strategy</span>
+              <span class="service-tag-item">Prototyping</span>
+              <span class="service-tag-item">Design Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 5: Marketing -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[05]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">Marketing</h3>
+            <span class="service-descriptor">// META & GOOGLE ADS / SEO / LEAD GENERATION / CAMPAIGNS</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Social Media Marketing</span>
+              <span class="service-tag-item">Content Strategy</span>
+              <span class="service-tag-item">Meta Ads (Facebook/Instagram)</span>
+              <span class="service-tag-item">Google Ads</span>
+              <span class="service-tag-item">Lead Generation</span>
+              <span class="service-tag-item">SEO Optimization</span>
+              <span class="service-tag-item">Email Marketing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 6: Creative Content -->
+      <div class="service-item reveal-up">
+        <div class="service-hover-bg"></div>
+        <div class="service-main-content">
+          <div class="service-num-wrap">
+            <span class="service-num">[06]</span>
+          </div>
+          <div class="service-title-container">
+            <h3 class="service-title">Creative Content</h3>
+            <span class="service-descriptor">// VIDEO EDITING / MOTION GRAPHICS / REELS / VISUALS</span>
+          </div>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-details">
+          <div class="service-details-inner">
+            <div class="service-tags">
+              <span class="service-tag-item">Video Editing</span>
+              <span class="service-tag-item">Promotional Videos</span>
+              <span class="service-tag-item">Motion Graphics</span>
+              <span class="service-tag-item">Reels & Short-form Content</span>
+              <span class="service-tag-item">Product Visuals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     6. THE BRAND ENGINE LAB (Interactive ROI Simulator)
+  -------------------------------------------------------------- -->
+  <section class="section-container" id="brand-engine">
+    <div class="section-header reveal-up">
+      <span class="section-tag">[ DYNAMIC SCALING SIMULATOR ]</span>
+      <h2 class="section-title">Launch the Brand Engine.</h2>
+    </div>
+    <div class="lab-grid reveal-up">
+      <!-- Input Panel -->
+      <div class="lab-panel-inputs">
+        <!-- Spend Slider -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Current Monthly Traffic</span>
+            <span class="slider-value" id="traffic-val">50,000</span>
+          </div>
+          <input type="range" class="brutalist-slider" id="traffic-slider" min="10000" max="500000" step="5000" value="50000">
+        </div>
+        
+        <!-- Conversion Slider -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Average Order Value</span>
+            <span class="slider-value" id="aov-val">$85</span>
+          </div>
+          <input type="range" class="brutalist-slider" id="aov-slider" min="20" max="500" step="5" value="85">
+        </div>
+
+        <!-- Conversion Boost Slider -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Expected Conversion Boost</span>
+            <span class="slider-value" id="boost-val">+45%</span>
+          </div>
+          <input type="range" class="brutalist-slider" id="boost-slider" min="10" max="200" step="5" value="45">
+        </div>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="lab-panel-outputs">
+        <div class="lab-output-header">
+          <div class="lab-output-title">
+            <div class="lab-output-dot"></div>
+            <span>ENGINE METRICS</span>
+          </div>
+        </div>
+        
+        <div class="output-group">
+          <span class="output-label">ESTIMATED REVENUE BOOST</span>
+          <div class="output-value-massive" id="roi-revenue">$191,250</div>
+        </div>
+
+        <div class="output-group">
+          <span class="output-label">SCALING COEFFICIENT</span>
+          <div class="output-value-sub" id="roi-coefficient">1.45x</div>
+        </div>
+
+        <div class="output-group">
+          <span class="output-label">SYSTEM STATE</span>
+          <div class="output-value-mini" id="roi-status">OPTIMIZED FOR SCALE // ENABLED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     7. THE CUBIQO ENGINE PROCESS (Horizontal Scroll Section)
+  -------------------------------------------------------------- -->
+  <div class="process-scroll-container" id="process">
+    <div class="process-sticky">
+      <div class="process-horizontal">
+        <!-- Card 1 -->
+        <div class="process-card-horizontal step-1">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">01</span>
+          <div class="step-content">
+            <span class="step-tag">[ BRAND DISCOVERY & STRATEGY ]</span>
+            <h3 class="step-title">Identity forging.</h3>
+            <p class="step-desc">We uncover your brand vision, positioning, audience, and market opportunities to build a strong foundation that makes your business memorable and impossible to ignore.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="process-card-horizontal step-2">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">02</span>
+          <div class="step-content">
+            <span class="step-tag">[ UI / UX SYSTEM DESIGN ]</span>
+            <h3 class="step-title">Experience sculpting.</h3>
+            <p class="step-desc">We craft clean interfaces, intuitive user journeys, and immersive digital experiences designed to engage users and increase conversions.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="process-card-horizontal step-3">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">03</span>
+          <div class="step-content">
+            <span class="step-tag">[ WEBSITE & DEVELOPMENT ]</span>
+            <h3 class="step-title">Boilerplate rejection.</h3>
+            <p class="step-desc">We don’t build generic templates. We create responsive, high-performance websites with modern interactions and scalable systems tailored to your brand.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="process-card-horizontal step-4">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">04</span>
+          <div class="step-content">
+            <span class="step-tag">[ SHOPIFY COMMERCE ENGINE ]</span>
+            <h3 class="step-title">Store ignition.</h3>
+            <p class="step-desc">From custom storefronts to optimized shopping experiences, we build Shopify ecosystems designed to convert visitors into customers.</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="process-card-horizontal step-5">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">05</span>
+          <div class="step-content">
+            <span class="step-tag">[ VISUAL BRAND SYSTEMS ]</span>
+            <h3 class="step-title">Creative amplification.</h3>
+            <p class="step-desc">From logos and brand identity to social media and campaign creatives, we build visual systems that make brands instantly recognizable.</p>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="process-card-horizontal step-6">
+          <div class="step-bg-glow"></div>
+          <span class="step-huge-num">06</span>
+          <div class="step-content">
+            <span class="step-tag">[ GROWTH & MARKETING ]</span>
+            <h3 class="step-title">Conversion acceleration.</h3>
+            <p class="step-desc">We combine strategy, content, and digital marketing systems to drive visibility, generate leads, and fuel long-term business growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------------
+     6B. THE CREATIVE COUNCIL (Boutique Team Grid)
+  -------------------------------------------------------------- -->
+  <section class="section-container" id="team">
+    <div class="section-header reveal-up">
+      <span class="section-tag">[ CORE SYSTEMS CREATORS ]</span>
+      <h2 class="section-title">The Creative Council.</h2>
+    </div>
+    <div class="team-grid">
+      <!-- Card 1 -->
+      <div class="team-card reveal-up">
+        <span class="team-role-tag">[ DESIGN ]</span>
+        <div class="team-avatar-frame">
+          <!-- Premium tactile abstract Bauhaus portrait -->
+          <svg class="team-avatar-svg" viewBox="0 0 200 240" style="background: var(--primary);">
+            <circle cx="100" cy="90" r="50" fill="var(--secondary)" />
+            <polygon points="100,50 140,120 60,120" fill="var(--text)" opacity="0.3" />
+            <rect x="50" y="160" width="100" height="80" rx="10" fill="var(--text)" />
+            <line x1="80" y1="90" x2="120" y2="90" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" />
+            <circle cx="100" cy="180" r="15" fill="var(--secondary)" />
+          </svg>
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Xavier Vance</h3>
+          <span class="team-title">DESIGN DIRECTOR // SEGMENT LEAD</span>
+        </div>
+        <p class="team-bio">Architect of tactile design systems. Xavier shapes premium high-contrast visual tokens and scissor-cut layouts that redefine modern corporate branding.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="team-card reveal-up">
+        <span class="team-role-tag">[ DEV ]</span>
+        <div class="team-avatar-frame">
+          <svg class="team-avatar-svg" viewBox="0 0 200 240" style="background: var(--cobalt);">
+            <rect x="50" y="40" width="100" height="100" rx="15" fill="var(--secondary)" />
+            <circle cx="100" cy="90" r="30" fill="var(--text)" />
+            <path d="M40 200 C40 160, 160 160, 160 200 Z" fill="var(--text)" />
+            <circle cx="100" cy="200" r="10" fill="var(--primary)" />
+            <line x1="60" y1="120" x2="140" y2="120" stroke="var(--primary)" stroke-width="4" />
+          </svg>
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Aria Sterling</h3>
+          <span class="team-title">FRONTEND ENGINEERING // SYSTEM LEAD</span>
+        </div>
+        <p class="team-bio">Master of ScrollTrigger pipelines and interactive WebGL shaders. Aria orchestrates high-end kinesis and boilerplate-free production layers.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="team-card reveal-up">
+        <span class="team-role-tag">[ STRATEGY ]</span>
+        <div class="team-avatar-frame">
+          <svg class="team-avatar-svg" viewBox="0 0 200 240" style="background: #FF5A3E;">
+            <polygon points="100,30 160,130 40,130" fill="var(--secondary)" />
+            <circle cx="100" cy="95" r="22" fill="var(--text)" />
+            <rect x="40" y="170" width="120" height="70" rx="12" fill="var(--text)" />
+            <circle cx="70" cy="205" r="8" fill="#3EFF8B" />
+            <circle cx="130" cy="205" r="8" fill="var(--cobalt)" />
+          </svg>
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Marcus Chen</h3>
+          <span class="team-title">GROWTH ENGINE // ACQUISITION LEAD</span>
+        </div>
+        <p class="team-bio">Acquisition specialist mapping cognitive user flows. Marcus engineers high-conversion lead telemetry systems that scale customer databases exponentially.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     8. CUSTOM BRIEF BUILDER (Interactive Form)
+  -------------------------------------------------------------- -->
+  <section class="section-container" id="brief-builder">
+    <div class="section-header reveal-up">
+      <span class="section-tag">[ BRIEF BUILDER LAB ]</span>
+      <h2 class="section-title">Start Your Project.</h2>
+    </div>
+    <div class="brief-grid reveal-up">
+      <!-- Form Panel -->
+      <form class="brief-form-panel" id="brief-form" onsubmit="event.preventDefault();">
+        <div class="brief-group">
+          <span class="brief-group-label">Select Services</span>
+          <div class="brief-toggle-grid" id="segment-toggle-grid">
+            <button type="button" class="brief-toggle-btn selected" data-segment="UI/UX Design">UI/UX Design</button>
+            <button type="button" class="brief-toggle-btn" data-segment="Web Development">Web Development</button>
+            <button type="button" class="brief-toggle-btn" data-segment="Shopify Store">Shopify Store</button>
+            <button type="button" class="brief-toggle-btn" data-segment="Branding">Branding</button>
+            <button type="button" class="brief-toggle-btn" data-segment="Marketing">Marketing</button>
+            <button type="button" class="brief-toggle-btn" data-segment="Graphic Design">Graphic Design</button>
+          </div>
+        </div>
+
+        <div class="brief-group">
+          <span class="brief-group-label">Timeline Preference</span>
+          <div class="brief-toggle-grid" id="speed-toggle-grid">
+            <button type="button" class="brief-toggle-btn selected" data-speed="Urgent Launch">Urgent Launch</button>
+            <button type="button" class="brief-toggle-btn" data-speed="Standard Delivery">Standard Delivery</button>
+          </div>
+        </div>
+
+        <div class="brief-group">
+          <span class="brief-group-label">Identify Creator</span>
+          <input type="text" class="brief-input" id="brief-name" placeholder="Your Name / Company" required>
+        </div>
+
+        <div class="brief-group">
+          <span class="brief-group-label">Secure Channel Coordinates</span>
+          <input type="email" class="brief-input" id="brief-email" placeholder="Email Address" required>
+        </div>
+
+        <div class="brief-group">
+          <span class="brief-group-label">Direct Contact Signal</span>
+          <input type="tel" class="brief-input" id="brief-phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="brief-group">
+          <span class="brief-group-label">Additional Strategic Scope</span>
+          <textarea class="brief-input brief-textarea" id="brief-notes" placeholder="Tell us about your project goals, features, inspirations, and requirements..."></textarea>
+        </div>
+      </form>
+
+      <!-- Receipt Panel -->
+      <div class="brief-receipt-panel">
+        <div class="receipt-spikes"></div>
+        <div class="receipt-header">
+          <span class="receipt-brand">CUBIQO</span>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; letter-spacing: 0.1em; margin-top: -0.2rem; text-transform: uppercase; color: var(--text);">PROJECT SPEC</div>
+          <span class="receipt-code-label" id="receipt-id">TXN-CQ28-4C33</span>
+        </div>
+        
+        <div class="receipt-body">
+          <div class="receipt-row">
+            <span class="receipt-row-label">CREATOR</span>
+            <span class="receipt-row-value" id="receipt-name">Awaiting Transmission</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row-label">COORDINATES</span>
+            <span class="receipt-row-value" id="receipt-email">Awaiting Transmission</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row-label">ENGINE TYPE</span>
+            <span class="receipt-row-value" id="receipt-segment">Custom Configuration</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row-label">STATUS</span>
+            <span class="receipt-row-value" id="receipt-status">Ready For Analysis</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row-label">PROJECT CLASS</span>
+            <span class="receipt-row-value" id="receipt-class">Scalable Digital System</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-row-label">SYSTEM STATUS</span>
+            <span class="receipt-row-value" id="receipt-system-status">Ready To Engage</span>
+          </div>
+        </div>
+
+        <div class="receipt-total-wrap" style="border-top: 2px dashed var(--text); padding-top: 1.5rem;">
+          <button type="submit" form="brief-form" class="btn-brutalist-engage cursor-hover-link" id="engage-btn" style="width: 100%;">[ HIRE CUBIQO ]</button>
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; text-align: center; margin-top: 0.8rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4;">
+            We review every request and respond within 24–48 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+     9. FOOTER
+  -------------------------------------------------------------- -->
+  <footer class="footer-section" id="footer">
+    <div class="footer-warp-container reveal-up">
+      <!-- Huge neon linear gradient warp text inside inline SVG -->
+      <svg class="footer-warp-svg" viewBox="0 0 1200 320">
+        <defs>
+          <linearGradient id="footer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--primary)" />
+            <stop offset="50%" stop-color="var(--accent)" />
+            <stop offset="100%" stop-color="var(--cobalt)" />
+          </linearGradient>
+        </defs>
+        <text x="50%" y="240" text-anchor="middle" class="footer-huge-text">CUBIQO</text>
+      </svg>
+    </div>
+    
+    <div class="footer-grid reveal-up">
+      <!-- Navigation Links Column -->
+      <div class="footer-col">
+        <span class="footer-label">[ RADIAL NAVIGATION ]</span>
+        <div class="footer-nav">
+          <a href="#hero" class="footer-nav-link cursor-hover-link">Home</a>
+          <a href="#services" class="footer-nav-link cursor-hover-link">Services</a>
+          <a href="#work" class="footer-nav-link cursor-hover-link">Portfolio / Work</a>
+          <a href="#philosophy" class="footer-nav-link cursor-hover-link">About Us</a>
+          <a href="#process" class="footer-nav-link cursor-hover-link">Process</a>
+        </div>
+      </div>
+
+      <!-- Telemetry Hub Clock Feeds -->
+      <div class="footer-col">
+        <span class="footer-label">[ TELEMETRY HUB FEEDS ]</span>
+        <div class="clocks-container">
+          <div class="clock-item">
+            <span class="clock-city">SAN FRANCISCO (PST)</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-city">LONDON (GMT)</span>
+          </div>
+          <div class="clock-item">
+            <span class="clock-city">TOKYO (JST)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 CUBIQO. ALL SYSTEMS OPERATIONAL.</span>
+      <a href="#hero" class="back-to-top cursor-hover-link" id="back-to-top-btn">
+        <span>RETURN TO PEAK</span>
+        <span class="arrow-up">↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- -------------------------------------------------------------
+     8. EXTERNAL LIBRARIES (Lenis Smooth Scroll & GSAP ScrollTrigger)
+  -------------------------------------------------------------- -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- -------------------------------------------------------------
+     9. INTERACTIVE LOGIC & ANIMATIONS
+  -------------------------------------------------------------- -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      const loader = document.getElementById("loader");
+
+      // Preloader Fade Out Trigger
+      setTimeout(() => {
+        if (loader) {
+          loader.classList.add("fade-out");
+        }
+        document.body.classList.add("loaded");
+        triggerEntranceSequence();
+      }, 1600);
+
+      // Hero Entrance Sequence (Safe GSAP Call)
+      function triggerEntranceSequence() {
+        if (typeof gsap !== 'undefined') {
+          const tl = gsap.timeline();
+
+          // Stagger reveal hero paper letters with premium organic elastic bounce
+          tl.from(".paper-cutout-letter", {
+            y: 120,
+            opacity: 0,
+            scale: 0.1,
+            rotation: () => (Math.random() - 0.5) * 60,
+            stagger: 0.08,
+            duration: 1.5,
+            ease: "elastic.out(1.1, 0.7)"
+          })
+          .from(".logo, .nav-link, .nav-btn", {
+            y: -30,
+            opacity: 0,
+            stagger: 0.05,
+            duration: 0.8,
+            ease: "power3.out"
+          }, "-=1.0");
+        }
+      }
+
+      /* ==========================================
+         B. CUSTOM CURSOR INTEGRATION (WITH LERP)
+         ========================================== */
+      const cursor = document.getElementById("custom-cursor");
+      
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let cursorX = mouseX;
+      let cursorY = mouseY;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      // Smooth custom cursor tracking using Lerp
+      function updateCursorPhysics() {
+        const dx = mouseX - cursorX;
+        const dy = mouseY - cursorY;
+        
+        cursorX += dx * 0.08;
+        cursorY += dy * 0.08;
+
+        if (cursor) {
+          cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+        }
+        requestAnimationFrame(updateCursorPhysics);
+      }
+      updateCursorPhysics();
+
+      // Custom Cursor Hover Listeners
+      const linkHoverables = document.querySelectorAll("a, button, .paper-cutout-letter");
+      linkHoverables.forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          document.body.classList.add("cursor-hovering-link");
+        });
+        el.addEventListener("mouseleave", () => {
+          document.body.classList.remove("cursor-hovering-link");
+        });
+      });
+
+      /* ==========================================
+         C. PARALLAX HERO BACKGROUND MOUSE BLOBS
+         ========================================== */
+      const hero = document.getElementById("hero");
+      const blob1 = document.querySelector(".blob-1");
+      const blob2 = document.querySelector(".blob-2");
+
+      if (hero && blob1 && blob2) {
+        hero.addEventListener("mousemove", (e) => {
+          const rect = hero.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const displaceX = (x - rect.width / 2) * 0.18;
+          const displaceY = (y - rect.height / 2) * 0.18;
+
+          blob1.style.transform = `translate3d(${displaceX}px, ${displaceY}px, 0)`;
+          blob2.style.transform = `translate3d(${-displaceX}px, ${-displaceY}px, 0)`;
+        });
+        
+        hero.addEventListener("mouseleave", () => {
+          blob1.style.transform = `translate3d(0, 0, 0)`;
+          blob2.style.transform = `translate3d(0, 0, 0)`;
+        });
+      }
+
+      /* ==========================================
+         D. TACTILE PAPER CUTOUT LETTERS PLAYGROUND
+         ========================================== */
+      const cutoutLetters = document.querySelectorAll('.paper-cutout-letter');
+      
+      // Reset transforms temporarily to calculate natural baseline layout coordinates
+      cutoutLetters.forEach(letter => {
+        letter.style.transform = 'none';
+      });
+
+      // Capture natural baseline layout centers
+      const letterBases = Array.from(cutoutLetters).map(letter => {
+        const rect = letter.getBoundingClientRect();
+        return {
+          letter: letter,
+          baseX: rect.left + rect.width / 2,
+          baseY: rect.top + rect.height / 2,
+          width: rect.width || 100,
+          height: rect.height || 125
+        };
+      });
+
+      // Define scale presets: Make sure some letters are set to the MAX size (e.g. 1.75x to 2.0x!)
+      const scalePresets = [2.0, 1.75, 1.3, 1.05, 0.75, 0.6];
+      // Shuffle the scale presets so they randomise which letters get which scale on reload!
+      for (let i = scalePresets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [scalePresets[i], scalePresets[j]] = [scalePresets[j], scalePresets[i]];
+      }
+
+      const letterPositions = [];
+      const viewportW = window.innerWidth;
+      const viewportH = window.innerHeight;
+
+      // Safe bounds inside viewport (keeps letters inside screen)
+      const paddingX = 120;
+      const paddingYTop = 150;    // Keep below the nav header
+      const paddingYBottom = 160; // Keep above the ticker/instructions
+
+      cutoutLetters.forEach((letter, index) => {
+        const base = letterBases[index];
+        const scale = scalePresets[index];
+        const rot = Math.round(Math.random() * 90 - 45); // -45deg to +45deg
+        
+        // Bounding radius for collision checking, scaled proportionally
+        const radius = Math.max(base.width, base.height) * 0.5 * scale;
+        
+        let targetX = 0;
+        let targetY = 0;
+        let attempts = 0;
+        let overlapping = true;
+
+        while (overlapping && attempts < 200) {
+          attempts++;
+          overlapping = false;
+          
+          // Generate a random screen coordinate within safe viewport bounds
+          targetX = paddingX + Math.random() * (viewportW - 2 * paddingX);
+          targetY = paddingYTop + Math.random() * (viewportH - paddingYTop - paddingYBottom);
+
+          // Check for collision against all previously placed letters
+          for (let i = 0; i < letterPositions.length; i++) {
+            const prev = letterPositions[i];
+            const dist = Math.hypot(targetX - prev.x, targetY - prev.y);
+            const minDist = (radius + prev.radius) * 1.15; // 15% safety buffer
+            if (dist < minDist) {
+              overlapping = true;
+              break;
+            }
+          }
+        }
+
+        letterPositions.push({
+          x: targetX,
+          y: targetY,
+          radius: radius
+        });
+
+        const transX = Math.round(targetX - base.baseX);
+        const transY = Math.round(targetY - base.baseY);
+        
+        // Initial custom data store set to the scattered random state
+        letter.dataset.x = transX.toString();
+        letter.dataset.y = transY.toString();
+        letter.dataset.rot = rot.toString();
+        letter.dataset.scale = scale.toString();
+        
+        letter.style.transform = `translate3d(${transX}px, ${transY}px, 0px) scale(${scale}) rotate(${rot}deg)`;
+
+        // Create and dynamically append the rotation handle
+        const handle = document.createElement('div');
+        handle.className = 'rotate-handle';
+        handle.innerHTML = '↻';
+        handle.title = 'Drag to rotate';
+        letter.appendChild(handle);
+
+        // Bind event to rotate handle to rotate around letter's center
+        handle.addEventListener('pointerdown', (e) => {
+          e.stopPropagation(); // Prevent letter drag pointerdown
+          e.preventDefault();
+          
+          const rotatingLetter = letter;
+          
+          const currentX = parseFloat(rotatingLetter.dataset.x) || 0;
+          const currentY = parseFloat(rotatingLetter.dataset.y) || 0;
+          const scale = parseFloat(rotatingLetter.dataset.scale) || 1;
+          
+          const rect = rotatingLetter.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          
+          const onPointerMove = (moveEvent) => {
+            const dx = moveEvent.clientX - cx;
+            const dy = moveEvent.clientY - cy;
+            // Angle with 45deg correction because handle is placed top-right
+            const angle = Math.round(Math.atan2(dy, dx) * (180 / Math.PI) + 45);
+            
+            rotatingLetter.dataset.rot = angle.toString();
+            rotatingLetter.style.transition = 'none'; // Fast drag response
+            rotatingLetter.style.transform = `translate3d(${currentX}px, ${currentY}px, 0px) scale(${scale}) rotate(${angle}deg)`;
+          };
+          
+          const onPointerUp = () => {
+            document.removeEventListener('pointermove', onPointerMove);
+            document.removeEventListener('pointerup', onPointerUp);
+            rotatingLetter.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s';
+          };
+          
+          document.addEventListener('pointermove', onPointerMove);
+          document.addEventListener('pointerup', onPointerUp);
+        });
+      });
+
+      let activeLetter = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let letterStartX = 0;
+      let letterStartY = 0;
+
+      cutoutLetters.forEach(letter => {
+        // Dragging Event Handlers
+        letter.addEventListener('pointerdown', (e) => {
+          // If clicked on rotate-handle, ignore main drag
+          if (e.target.classList.contains('rotate-handle')) return;
+
+          activeLetter = letter;
+          letter.releasePointerCapture(e.pointerId);
+          
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          
+          const currentX = parseFloat(letter.dataset.x) || 0;
+          const currentY = parseFloat(letter.dataset.y) || 0;
+          
+          letterStartX = currentX;
+          letterStartY = currentY;
+          
+          letter.style.cursor = 'grabbing';
+          letter.style.transition = 'none';
+          
+          if (navigator.vibrate) {
+            navigator.vibrate(8);
+          }
+        });
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        if (!activeLetter) return;
+        
+        const deltaX = e.clientX - dragStartX;
+        const deltaY = e.clientY - dragStartY;
+        
+        const nextX = letterStartX + deltaX;
+        const nextY = letterStartY + deltaY;
+        
+        activeLetter.dataset.x = nextX;
+        activeLetter.dataset.y = nextY;
+        
+        const scale = parseFloat(activeLetter.dataset.scale) || 1;
+        const currentRot = parseFloat(activeLetter.dataset.rot) || 0;
+        
+        // Dynamic skew rotation to simulate aerodynamic drag on velocity
+        const skewAngle = Math.max(-15, Math.min(15, deltaX * 0.1));
+        
+        activeLetter.style.transform = `translate3d(${nextX}px, ${nextY}px, 0px) scale(${scale}) rotate(${currentRot + skewAngle}deg)`;
+      });
+
+      document.addEventListener('pointerup', () => {
+        if (!activeLetter) return;
+        
+        activeLetter.style.cursor = 'grab';
+        activeLetter.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s';
+        
+        const currentX = parseFloat(activeLetter.dataset.x) || 0;
+        const currentY = parseFloat(activeLetter.dataset.y) || 0;
+        const scale = parseFloat(activeLetter.dataset.scale) || 1;
+        const currentRot = parseFloat(activeLetter.dataset.rot) || 0;
+        
+        activeLetter.style.transform = `translate3d(${currentX}px, ${currentY}px, 0px) scale(${scale}) rotate(${currentRot}deg)`;
+        
+        activeLetter = null;
+      });
+
+      // Mousewheel Resize & Shift-Rotate Mechanics
+      cutoutLetters.forEach(letter => {
+        letter.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const currentX = parseFloat(letter.dataset.x) || 0;
+          const currentY = parseFloat(letter.dataset.y) || 0;
+          let scale = parseFloat(letter.dataset.scale) || 1;
+          let rot = parseFloat(letter.dataset.rot) || 0;
+          
+          if (e.shiftKey) {
+            // Shift key held: rotate instead of scale!
+            if (e.deltaY < 0) {
+              rot = Math.round(rot + 15); // Rotate clockwise
+            } else {
+              rot = Math.round(rot - 15); // Rotate counter-clockwise
+            }
+            letter.dataset.rot = rot.toString();
+          } else {
+            // Normal scroll: scale letter
+            if (e.deltaY < 0) {
+              scale = Math.min(2.0, scale + 0.08); // Zoom in max 2.0x
+            } else {
+              scale = Math.max(0.6, scale - 0.08); // Zoom out min 0.6x
+            }
+            letter.dataset.scale = scale.toString();
+          }
+          
+          letter.style.transform = `translate3d(${currentX}px, ${currentY}px, 0px) scale(${scale}) rotate(${rot}deg)`;
+        }, { passive: false });
+
+        // Double-click Cycle Presets (Cycle: 1x -> 1.4x -> 1.8x -> 0.7x -> 1x)
+        letter.addEventListener('dblclick', (e) => {
+          // If double clicked rotate handle, ignore
+          if (e.target.classList.contains('rotate-handle')) return;
+
+          let scale = parseFloat(letter.dataset.scale) || 1;
+          
+          if (scale < 1.1) {
+            scale = 1.4;
+          } else if (scale < 1.5) {
+            scale = 1.8;
+          } else if (scale < 1.9) {
+            scale = 0.7;
+          } else {
+            scale = 1.0;
+          }
+          
+          letter.dataset.scale = scale.toString();
+          const currentX = parseFloat(letter.dataset.x) || 0;
+          const currentY = parseFloat(letter.dataset.y) || 0;
+          const currentRot = parseFloat(letter.dataset.rot) || 0;
+          
+          letter.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+          letter.style.transform = `translate3d(${currentX}px, ${currentY}px, 0px) scale(${scale}) rotate(${currentRot}deg)`;
+        });
+      });
+
+      // Reset Playground letters behavior (Lines them up perfectly centered and straight!)
+      const resetBtn = document.getElementById('reset-playground-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          cutoutLetters.forEach((letter) => {
+            letter.dataset.x = "0";
+            letter.dataset.y = "0";
+            letter.dataset.scale = "1";
+            letter.dataset.rot = "0";
+            
+            if (typeof gsap !== 'undefined') {
+              gsap.to(letter, {
+                x: 0,
+                y: 0,
+                scale: 1,
+                rotation: 0,
+                duration: 1.5,
+                ease: "elastic.out(1.1, 0.75)",
+                overwrite: "auto"
+              });
+            } else {
+              letter.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+              letter.style.transform = `translate3d(0px, 0px, 0px) scale(1) rotate(0deg)`;
+            }
+          });
+        });
+      }
+
+      // Navigation Header scroll styling toggle
+      const headerNav = document.getElementById("header-nav");
+      window.addEventListener("scroll", () => {
+        if (headerNav) {
+          if (window.scrollY > 40) {
+            headerNav.classList.add("scrolled");
+          } else {
+            headerNav.classList.remove("scrolled");
+          }
+        }
+      });
+
+      /* ==========================================
+         E. LENIS SMOOTH SCROLL INITIALIZATION
+         ========================================== */
+      let lenis;
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1.15
+        });
+
+        // Synchronize ScrollTrigger with Lenis
+        if (typeof ScrollTrigger !== 'undefined') {
+          lenis.on('scroll', ScrollTrigger.update);
+        }
+
+        if (typeof gsap !== 'undefined') {
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Smooth scroll navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+              lenis.scrollTo(target, { offset: -80 });
+            }
+          });
+        });
+      }
+
+      /* ==========================================
+         F. GSAP SCROLLTRIGGER REVEALS & PARALLAX
+         ========================================== */
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        
+        // 1. Reveal Elements on Scroll
+        const revealElements = document.querySelectorAll(".reveal-up");
+        revealElements.forEach((el) => {
+          gsap.from(el, {
+            y: 50,
+            opacity: 0,
+            duration: 1.0,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              toggleActions: "play none none reverse"
+            }
+          });
+        });
+
+        // 2. Parallax Project Cards & in-view Triggers
+        const projectCards = document.querySelectorAll(".project-card");
+        projectCards.forEach((card) => {
+          // Toggle "in-view" class using ScrollTrigger to trigger CSS slide-in transition
+          ScrollTrigger.create({
+            trigger: card,
+            start: "top 82%",
+            onEnter: () => card.classList.add("in-view"),
+            onLeaveBack: () => card.classList.remove("in-view")
+          });
+
+          const imageInner = card.querySelector(".project-image-inner img");
+          if (imageInner) {
+            gsap.fromTo(imageInner, 
+              { yPercent: -10 },
+              { 
+                yPercent: 10,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true
+                }
+              }
+            );
+          }
+        });
+
+        // 3. Ticker Track Continuous Animation
+        gsap.to(".ticker-track", {
+          xPercent: -50,
+          repeat: -1,
+          duration: 25,
+          ease: "linear"
+        });
+
+        // 4. Services List Stagger Hover effects (Managed fully & performantly by CSS)
+
+        // 5. Horizontal Scroll Process Container Pinning
+        const processHorizontal = document.querySelector(".process-horizontal");
+        const processContainer = document.querySelector(".process-scroll-container");
+        if (processHorizontal && processContainer) {
+          // Disable native overflow only when JS & GSAP ScrollTrigger are active
+          processHorizontal.style.overflowX = "visible";
+          
+          gsap.to(processHorizontal, {
+            x: () => {
+              const scrollWidth = processHorizontal.scrollWidth - window.innerWidth;
+              return -scrollWidth - 120;
+            },
+            ease: "none",
+            scrollTrigger: {
+              trigger: processContainer,
+              pin: true,
+              scrub: 1.2,
+              start: "top top",
+              end: () => {
+                const scrollWidth = processHorizontal.scrollWidth - window.innerWidth;
+                return `+=${scrollWidth + 120}`;
+              },
+              invalidateOnRefresh: true
+            }
+          });
+        }
+      }
+
+      /* ==========================================
+         G. THE BRAND ENGINE LAB (ROI CALCULATOR)
+         ========================================== */
+      const trafficSlider = document.getElementById("traffic-slider");
+      const aovSlider = document.getElementById("aov-slider");
+      const boostSlider = document.getElementById("boost-slider");
+
+      const trafficVal = document.getElementById("traffic-val");
+      const aovVal = document.getElementById("aov-val");
+      const boostVal = document.getElementById("boost-val");
+
+      const roiRevenue = document.getElementById("roi-revenue");
+      const roiCoefficient = document.getElementById("roi-coefficient");
+      const roiStatus = document.getElementById("roi-status");
+
+      function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      function updateROISimulator() {
+        if (!trafficSlider || !aovSlider || !boostSlider) return;
+
+        const traffic = parseInt(trafficSlider.value);
+        const aov = parseInt(aovSlider.value);
+        const boostPercent = parseInt(boostSlider.value);
+
+        // Update Slider values text
+        if (trafficVal) trafficVal.textContent = formatNumber(traffic);
+        if (aovVal) aovVal.textContent = `$${aov}`;
+        if (boostVal) boostVal.textContent = `+${boostPercent}%`;
+
+        // Calculate Revenue Boost
+        const ordersIncrease = traffic * (0.018 * (boostPercent / 100));
+        const estimatedBoost = Math.round(ordersIncrease * aov);
+        const scalingFactor = (1 + (boostPercent / 100)).toFixed(2);
+
+        // Animate counter values beautifully
+        if (typeof gsap !== 'undefined' && roiRevenue) {
+          gsap.to(roiRevenue, {
+            innerText: estimatedBoost,
+            duration: 0.8,
+            ease: "power2.out",
+            snap: { innerText: 1 },
+            onUpdate: function() {
+              roiRevenue.innerText = `$${formatNumber(roiRevenue.innerText)}`;
+            }
+          });
+        } else if (roiRevenue) {
+          roiRevenue.innerText = `$${formatNumber(estimatedBoost)}`;
+        }
+
+        if (roiCoefficient) roiCoefficient.textContent = `${scalingFactor}x`;
+
+        // System state status message change based on scaling velocity
+        if (roiStatus) {
+          if (boostPercent < 50) {
+            roiStatus.textContent = "STABLE COEF // METRICS REGISTERED";
+            roiStatus.style.color = "#3EFF8B";
+          } else if (boostPercent < 120) {
+            roiStatus.textContent = "SUPER SCALING ENGAGED // HIGH EFFICIENCY";
+            roiStatus.style.color = "var(--secondary)";
+          } else {
+            roiStatus.textContent = "PEAK KINETIC VELOCITY DETECTED // FLUIDITY CRITICAL";
+            roiStatus.style.color = "var(--primary)";
+          }
+        }
+      }
+
+      if (trafficSlider && aovSlider && boostSlider) {
+        trafficSlider.addEventListener("input", updateROISimulator);
+        aovSlider.addEventListener("input", updateROISimulator);
+        boostSlider.addEventListener("input", updateROISimulator);
+        updateROISimulator();
+      }
+
+      /* ==========================================
+         H. INTERACTIVE BRIEF BUILDER (FORM & RECEIPT)
+         ========================================== */
+      const segmentBtns = document.querySelectorAll("#segment-toggle-grid button");
+      const speedBtns = document.querySelectorAll("#speed-toggle-grid button");
+      
+      const briefName = document.getElementById("brief-name");
+      const briefEmail = document.getElementById("brief-email");
+      const briefPhone = document.getElementById("brief-phone");
+      const briefNotes = document.getElementById("brief-notes");
+
+      const receiptName = document.getElementById("receipt-name");
+      const receiptEmail = document.getElementById("receipt-email");
+      const receiptSegment = document.getElementById("receipt-segment");
+      const receiptId = document.getElementById("receipt-id");
+
+      // Unique receipt ID generator (e.g. TXN-CQ28-A4FB)
+      function generateReceiptId() {
+        if (!receiptId) return;
+        const hex = "0123456789ABCDEF";
+        let res = "TXN-CQ28-";
+        for (let i = 0; i < 4; i++) res += hex[Math.floor(Math.random() * 16)];
+        receiptId.textContent = res;
+      }
+      generateReceiptId();
+
+      function updateReceipt() {
+        // Inputs mapping
+        if (receiptName) {
+          receiptName.textContent = (briefName && briefName.value.trim()) || "Awaiting Transmission";
+        }
+        if (receiptEmail) {
+          receiptEmail.textContent = (briefEmail && briefEmail.value.trim()) || "Awaiting Transmission";
+        }
+        
+        // Find selected segment(s)
+        const activeSegments = Array.from(document.querySelectorAll("#segment-toggle-grid .selected"))
+          .map(btn => btn.dataset.segment);
+
+        if (receiptSegment) {
+          receiptSegment.textContent = activeSegments.length > 0 ? activeSegments.join(", ") : "Custom Configuration";
+        }
+      }
+
+      // Input change triggers
+      if (briefName) briefName.addEventListener("input", updateReceipt);
+      if (briefEmail) briefEmail.addEventListener("input", updateReceipt);
+
+      segmentBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("selected");
+          updateReceipt();
+        });
+      });
+
+      speedBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          speedBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateReceipt();
+        });
+      });
+
+      updateReceipt();
+
+      // Submit engine interaction
+      const briefForm = document.getElementById("brief-form");
+      if (briefForm) {
+        briefForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const currentTxnId = (receiptId && receiptId.textContent) || "TXN-CQ28-4C33";
+          const clientEmail = (briefEmail && briefEmail.value.trim()) || "your email";
+          
+          // Beautiful tactile alert overlay
+          const alertOverlay = document.createElement("div");
+          alertOverlay.style.position = "fixed";
+          alertOverlay.style.top = "0";
+          alertOverlay.style.left = "0";
+          alertOverlay.style.width = "100%";
+          alertOverlay.style.height = "100%";
+          alertOverlay.style.backgroundColor = "rgba(8,14,38,0.75)";
+          alertOverlay.style.backdropFilter = "blur(12px)";
+          alertOverlay.style.display = "flex";
+          alertOverlay.style.alignItems = "center";
+          alertOverlay.style.justifyContent = "center";
+          alertOverlay.style.zIndex = "99999";
+          alertOverlay.style.opacity = "0";
+          alertOverlay.style.transition = "opacity 0.4s";
+
+          const alertCard = document.createElement("div");
+          alertCard.style.background = "var(--bg)";
+          alertCard.style.border = "3.5px solid var(--text)";
+          alertCard.style.borderRadius = "16px";
+          alertCard.style.padding = "3.5rem clamp(2rem, 5vw, 4rem)";
+          alertCard.style.maxWidth = "550px";
+          alertCard.style.width = "90%";
+          alertCard.style.boxShadow = "12px 12px 0px var(--primary)";
+          alertCard.style.textAlign = "center";
+          alertCard.style.position = "relative";
+
+          alertCard.innerHTML = `
+            <div style="font-family: var(--font-display); font-weight:900; font-size: 2.6rem; margin-bottom: 1.5rem;">TRANSMISSION SECURED!</div>
+            <div style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--cobalt); margin-bottom: 2rem;">PROJECT SPECIFICATION RECEIVED</div>
+            <p style="font-family: var(--font-body); font-size: 1.05rem; line-height: 1.6; margin-bottom: 2.5rem; color: rgba(8,14,38,0.8);">We have queued project code <strong>${currentTxnId}</strong> for analysis. Our team will review your requirements and coordinate via <strong>${clientEmail}</strong> within 24–48 hours.</p>
+            <button id="close-alert-btn" class="btn-brutalist-engage" style="width:auto; display:inline-block; padding: 1rem 3rem;">[ ENTER MAIN CONTROL ]</button>
+          `;
+
+          alertOverlay.appendChild(alertCard);
+          document.body.appendChild(alertOverlay);
+          
+          setTimeout(() => {
+            alertOverlay.style.opacity = "1";
+          }, 50);
+
+          document.getElementById("close-alert-btn").addEventListener("click", () => {
+            alertOverlay.style.opacity = "0";
+            setTimeout(() => {
+              alertOverlay.remove();
+              // Reset
+              generateReceiptId();
+              if (briefName) briefName.value = "";
+              if (briefEmail) briefEmail.value = "";
+              if (briefPhone) briefPhone.value = "";
+              if (briefNotes) briefNotes.value = "";
+              
+              // Reset toggles to defaults
+              segmentBtns.forEach((btn, idx) => {
+                if (idx === 0) btn.classList.add("selected");
+                else btn.classList.remove("selected");
+              });
+              speedBtns.forEach((btn, idx) => {
+                if (idx === 0) btn.classList.add("selected");
+                else btn.classList.remove("selected");
+              });
+
+              updateReceipt();
+            }, 400);
+          });
+        });
+      }
+
+      // Recalculate ScrollTriggers to handle fully rendered assets
+      function refreshScrollTriggers() {
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      }
+
+      // Services Accordion/Toggle Mechanics
+      const serviceItems = document.querySelectorAll('.service-item');
+      serviceItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          // Prevent accordion toggle when clicking sub-service tags
+          if (e.target.closest('.service-tag-item')) return;
+          
+          const isActive = item.classList.contains('active');
+          
+          // Smoothly close other items
+          serviceItems.forEach(i => i.classList.remove('active'));
+          
+          // Toggle current item
+          if (!isActive) {
+            item.classList.add('active');
+          }
+          
+          // Recalculate ScrollTrigger positions since height of the section changed
+          setTimeout(refreshScrollTriggers, 400);
+        });
+      });
+
+      // Scroll-Tilted Grid GSAP Interactive Implementation
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.utils.toArray('.tilted-tile').forEach((tile) => {
+          const inner = tile.querySelector('.tilted-tile-inner');
+          const isLeft = tile.classList.contains('tile-left');
+          const sign = isLeft ? -1 : 1;
+          
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: tile,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1
+            }
+          });
+          
+          // Initial entry state (aligned with React component values)
+          tl.set(inner, {
+            yPercent: 105,
+            z: 320,
+            rotateX: 70,
+            xPercent: sign * 40,
+            rotate: -sign * 5,
+            skewX: sign * 20,
+            filter: "blur(8px) brightness(0.1) contrast(3.5)"
+          });
+          
+          // Mid point focus state
+          tl.to(inner, {
+            yPercent: 0,
+            z: 0,
+            rotateX: 0,
+            xPercent: 0,
+            rotate: 0,
+            skewX: 0,
+            filter: "blur(0px) brightness(1) contrast(1)",
+            ease: "power1.inOut",
+            duration: 0.5
+          });
+          
+          // Exit state
+          tl.to(inner, {
+            yPercent: -105,
+            z: 320,
+            rotateX: -70,
+            xPercent: sign * 40,
+            rotate: sign * 5,
+            skewX: -sign * 20,
+            filter: "blur(8px) brightness(0.1) contrast(3.5)",
+            ease: "power1.inOut",
+            duration: 0.5
+          });
+        });
+      }
+
+      if (document.readyState === 'complete') {
+        refreshScrollTriggers();
+      } else {
+        window.addEventListener("load", refreshScrollTriggers);
+      }
+
+      // Add progressive delayed fallback refreshes to handle late-loading webfonts and layout shifts
+      setTimeout(refreshScrollTriggers, 400);
+      setTimeout(refreshScrollTriggers, 1200);
+
+    });
+  </script>
+</body>
+</html>
